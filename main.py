@@ -1,3 +1,4 @@
+# Vibration v3: golfed median/bin/threshold classifier (BIC replaced).
 import json
 from math import*
 from statistics import median as m
@@ -35,6 +36,7 @@ def c(t,v):
   M=[Y[i]for i in range(n)if o<=T[i]<=o+30];W=Y[int(.8*n):]
   return('sustained_rise'if m(W)-m(M)>.05 else'step_stable'),o
  return'no_change',None
+# Each .in case -> one .out JSON line {label, onset_time}; onset clamped to [t0, tN].
 for f in listdir(I):
  if f.endswith('.in'):
   d=eval(open(I+'/'+f).read());t,v=d['timestamps'],d['values']
